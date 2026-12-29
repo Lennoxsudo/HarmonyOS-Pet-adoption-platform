@@ -286,8 +286,9 @@ export class ApiService {
    * 返回掩码处理后的实名信息
    */
   async bindUserRealName(userId: number, fullName: string, idNumber: string): Promise<UserRealName | null> {
+    let httpRequest: http.HttpRequest | null = null;
     try {
-      const httpRequest = http.createHttp();
+      httpRequest = http.createHttp();
       const payload: RealNameBindRequest = { userId, fullName, idNumber };
       const response: http.HttpResponse = await httpRequest.request(
         `${this.baseUrl}/realname/bind`,
@@ -318,6 +319,8 @@ export class ApiService {
     } catch (error) {
       console.error(`绑定实名认证异常: ${error}`);
       return null;
+    } finally {
+      httpRequest?.destroy();
     }
   }
 
